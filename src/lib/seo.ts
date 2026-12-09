@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { areas, phoneIntl, services, site } from "@/lib/site";
+import { phoneIntl, services, site } from "@/lib/site";
 
 export const businessId = `${site.url}/#business`;
 export const websiteId = `${site.url}/#website`;
@@ -62,15 +62,12 @@ export const businessSchema = {
     addressRegion: "SA",
     addressCountry: "AU",
   },
+  // This node is printed on every page, so it names only what every page shows
+  // (the footer reads "installed across Adelaide and the Hills"). Suburb names are
+  // marked up on the region pages, in /areas/[region], where each one is listed.
   areaServed: [
     { "@type": "City", name: "Adelaide" },
     { "@type": "AdministrativeArea", name: "Adelaide Hills" },
-    ...areas.flatMap((area) =>
-      area.suburbs.map((suburb) => ({
-        "@type": "Place",
-        name: `${suburb}, SA`,
-      })),
-    ),
   ],
   contactPoint: {
     "@type": "ContactPoint",
